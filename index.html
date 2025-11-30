@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Tienda Online</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/fontawesome.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-100 font-sans leading-normal tracking-normal">
+
+  <header class="bg-blue-600 text-white p-4 shadow-md">
+    <div class="container mx-auto flex justify-between items-center">
+      <h1 class="text-3xl font-bold">Mi Tienda Online ✨</h1>
+      <button id="cart-button" class="bg-blue-700 hover:bg-blue-800 text-white font-bold py-2 px-4 rounded-full shadow-lg transition duration-300 ease-in-out transform hover:scale-105 flex items-center">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.182 1.769.707 1.769H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+        </svg>
+        Carrito (<span id="cart-count">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <main class="container mx-auto p-6">
+    <section class="mb-8">
+      <h2 class="text-4xl font-extrabold text-center text-gray-800 mb-8">Nuestros Productos 🛍️</h2>
+      <div id="product-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+        <!-- Los productos se cargarán dinámicamente aquí -->
+        <p class="col-span-full text-center text-gray-600 text-lg">Cargando productos...</p>
+      </div>
+      <div id="error-message" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mt-4 text-center" role="alert">
+        <strong class="font-bold">¡Error!</strong>
+        <span class="block sm:inline" id="error-text"></span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal para el carrito de compras -->
+  <div id="cart-modal" class="fixed inset-0 bg-gray-600 bg-opacity-75 flex items-center justify-center hidden">
+    <div class="bg-white rounded-lg shadow-xl p-8 max-w-lg w-full">
+      <div class="flex justify-between items-center border-b pb-3 mb-4">
+        <h3 class="text-2xl font-semibold">Tu Carrito de Compras 🛒</h3>
+        <button id="close-cart-modal" class="text-gray-500 hover:text-gray-700 text-2xl font-bold">&times;</button>
+      </div>
+      <ul id="cart-items" class="max-h-80 overflow-y-auto mb-4">
+        <!-- Los ítems del carrito se insertarán aquí -->
+        <li class="text-gray-600 text-center">El carrito está vacío.</li>
+      </ul>
+      <div class="flex justify-between items-center border-t pt-4 mt-4">
+        <span class="text-xl font-bold">Total: $<span id="cart-total">0.00</span></span>
+        <button class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-full shadow-md transition duration-300 ease-in-out">
+          Proceder al Pago
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
